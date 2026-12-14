@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8f0">
+  <meta name="description" content="Quatro minijogos cozy com gatinhos, receitas, frutas e moedas de patinha.">
+  <title>Jardim de Bolso - Clube Cozy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/matter-js@0.20.0/build/matter.min.js"></script>
+  <script defer src="fruitMerge.js"></script>
+  <script defer src="bunnyBakery.js"></script>
+  <script defer src="petshop.js"></script>
+  <script defer src="cardGame.js"></script>
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="site-header">
+      <a class="brand" href="#" data-home aria-label="Jardim de Bolso, início">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>Jardim de Bolso</span>
+      </a>
+      <div class="header-note">um cantinho para relaxar</div>
+      <div class="wallet-pill" aria-live="polite">
+        <img src="assets/coin_paw.png" alt="">
+        <span>Moedas de Patinha</span>
+        <strong id="paw-coins">0</strong>
+      </div>
+    </header>
+
+    <section class="screen menu-screen is-active" id="menu-screen" aria-labelledby="welcome-title">
+      <div class="welcome-copy">
+        <p class="eyebrow">JOGUE NO SEU RITMO</p>
+        <h1 id="welcome-title">Seu pequeno <span>mundo cozy</span></h1>
+        <p>Cuide dos gatinhos, prepare gostosuras e junte moedas pelo caminho.</p>
+      </div>
+      <div class="game-grid" aria-label="Escolha um minijogo">
+        <article class="game-card fruit-card">
+          <div class="card-art fruit-art" aria-hidden="true">
+            <img class="fruit-art-large" src="assets/fruit_3.png" alt="">
+            <img class="fruit-art-small" src="assets/fruit_0.png" alt="">
+            <img class="fruit-art-medium" src="assets/fruit_1.png" alt="">
+            <span class="sparkle sparkle-one"></span><span class="sparkle sparkle-two"></span>
+          </div>
+          <div class="card-copy">
+            <span class="game-label">FÍSICA E FRUTAS</span><h2>Fruit Merge</h2>
+            <p>Junte frutinhas iguais e veja até onde sua cesta pode crescer.</p>
+            <div class="card-footer"><span class="record">Recorde <strong id="fruit-record">0</strong></span><span class="card-reward">+ moedas</span><button class="play-button" type="button" data-open-game="fruit">Jogar <span aria-hidden="true">→</span></button></div>
+          </div>
+        </article>
+        <article class="game-card bakery-card">
+          <div class="card-art bakery-art" aria-hidden="true">
+            <img class="bunny-card-image" src="assets/bunny_happy.png" alt="">
+            <img class="bowl-card-image" src="assets/bowl.png" alt="">
+            <span class="sparkle sparkle-three"></span><span class="sparkle sparkle-four"></span>
+          </div>
+          <div class="card-copy">
+            <span class="game-label">MEMÓRIA E RECEITAS</span><h2>Bunny Bakery</h2>
+            <p>Ajude os coelhinhos chefs a preparar receitas na ordem certa.</p>
+            <div class="card-footer"><span class="record">Receitas <strong id="bakery-record">0</strong></span><span class="card-reward">+ moedas</span><button class="play-button" type="button" data-open-game="bakery">Jogar <span aria-hidden="true">→</span></button></div>
+          </div>
+        </article>
+        <article class="game-card pet-card">
+          <div class="card-art pet-art" aria-hidden="true">
+            <img src="assets/cat_calico.png" alt=""><img src="assets/item_bed_pink.png" alt="">
+            <span class="sparkle sparkle-two"></span><span class="sparkle sparkle-three"></span>
+          </div>
+          <div class="card-copy">
+            <span class="game-label">DECORAÇÃO E CARINHO</span><h2>Cat Cozy Petshop</h2>
+            <p>Adote gatinhos, arrume o quartinho e cuide de cada visita.</p>
+            <div class="card-footer"><span class="record">Adoções <strong id="pet-record">1</strong></span><span class="card-reward">lojinha cozy</span><button class="play-button" type="button" data-open-game="petshop">Visitar <span aria-hidden="true">→</span></button></div>
+          </div>
+        </article>
+        <article class="game-card cards-card">
+          <div class="card-art cards-art" aria-hidden="true">
+            <img src="assets/card_fish.png" alt=""><img src="assets/card_yarn.png" alt=""><img src="assets/cat_ginger.png" alt="">
+            <span class="sparkle sparkle-one"></span>
+          </div>
+          <div class="card-copy">
+            <span class="game-label">CARTAS E COMBOS</span><h2>Meow Cards</h2>
+            <p>Monte combos para encher o coração do gatinho cliente.</p>
+            <div class="card-footer"><span class="record">Vitórias <strong id="cards-record">0</strong></span><span class="card-reward">+ moedas</span><button class="play-button" type="button" data-open-game="cards">Jogar <span aria-hidden="true">→</span></button></div>
+          </div>
+        </article>
+      </div>
+      <footer class="home-footer"><span>Feito para uma pausa gostosa</span><span>Seu saldo e suas adoções ficam salvos neste navegador.</span></footer>
+    </section>
+
+    <section class="screen game-screen" id="fruit-screen" aria-labelledby="fruit-title">
+      <header class="game-header">
+        <button class="back-button" type="button" data-back>← <span>Hub</span></button>
+        <div class="game-heading"><span class="game-label">FÍSICA E FRUTAS</span><h1 id="fruit-title">Fruit Merge</h1></div>
+        <div class="score-pill">Pontos <strong id="fruit-score">0</strong></div>
+      </header>
+      <div class="fruit-layout">
+        <div class="fruit-board-wrap">
+          <div class="fruit-board" id="fruit-board">
+            <canvas id="fruit-canvas" aria-label="Área de jogo Fruit Merge"></canvas>
+            <div class="drop-hint" id="drop-hint">Toque ou clique para soltar uma fruta</div>
+          </div>
+          <div class="fruit-progress"><div class="progress-label"><span>Próxima evolução</span><span id="fruit-progress-text">0 / 100</span></div><div class="progress-track"><span id="fruit-progress-fill"></span></div></div>
+        </div>
+        <aside class="fruit-aside">
+          <div class="next-fruit-panel"><span class="game-label">PRÓXIMA FRUTA</span><img id="next-fruit-image" src="assets/fruit_0.png" alt="Próxima fruta"><span id="next-fruit-name">Mirtilo</span></div>
+          <div class="tip-card"><span class="tip-dot"></span><p>Frutas iguais se encontram e viram uma fruta maior. Mantenha a cesta organizada.</p></div>
+          <p class="key-hint">Mova o mouse ou toque para escolher onde soltar.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="screen game-screen" id="bakery-screen" aria-labelledby="bakery-title">
+      <header class="game-header">
+        <button class="back-button" type="button" data-back>← <span>Hub</span></button>
+        <div class="game-heading"><span class="game-label">MEMÓRIA E RECEITAS</span><h1 id="bakery-title">Bunny Bakery</h1></div>
+        <div class="score-pill">Receitas <strong id="bakery-score">0</strong></div>
+      </header>
+      <div class="bakery-status">
+        <div class="timer-card"><span class="status-label">TEMPO</span><strong id="bakery-time">60</strong><span>segundos</span></div>
+        <div class="lives-card" aria-label="Vidas restantes"><span class="status-label">VIDAS</span><div id="bakery-lives" class="life-pips"></div></div>
+        <div class="recipe-status" id="recipe-status" aria-live="polite">Olhe com atenção e memorize a receita.</div>
+      </div>
+      <div class="bakery-workspace">
+        <section class="recipe-panel" aria-label="Receita atual">
+          <div class="panel-heading"><div><span class="game-label">PEDIDO DO DIA</span><h2 id="recipe-title">Receita secreta</h2></div><span class="recipe-count" id="recipe-count">4 segundos</span></div>
+          <div class="recipe-content" id="recipe-content"><div class="recipe-items" id="recipe-items"></div><p id="recipe-instruction">Memorize os ingredientes e a ordem.</p></div>
+          <div class="mixing-bowl"><img src="assets/bowl.png" alt="" class="bowl-image"><div class="bowl-items" id="bowl-items" aria-live="polite"></div></div>
+          <button class="clear-order-button" type="button" id="clear-order">Limpar tigela</button>
+        </section>
+        <section class="ingredient-panel" aria-label="Ingredientes">
+          <div class="panel-heading"><div><span class="game-label">BANCADA</span><h2>Ingredientes</h2></div><span class="selection-count" id="selection-count">0 itens</span></div>
+          <div class="ingredient-grid" id="ingredient-grid"></div>
+          <div class="bunny-helper"><img id="bunny-mood" src="assets/bunny_happy.png" alt="Coelhinha ajudante"><img id="bunny-companion" src="assets/bunny_happy.png" alt="Coelhinho ajudante"><p id="bunny-message">Vamos cozinhar juntinhos!</p></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="screen game-screen petshop-screen" id="petshop-screen" aria-labelledby="petshop-title">
+      <header class="game-header">
+        <button class="back-button" type="button" data-back>← <span>Hub</span></button>
+        <div class="game-heading"><span class="game-label">CUIDADO E DECORAÇÃO</span><h1 id="petshop-title">Cat Cozy Petshop</h1></div>
+        <button class="shop-tab is-active" type="button" id="room-tab" data-shop-tab="room">Meu quartinho</button>
+      </header>
+      <div class="petshop-toolbar"><p id="petshop-message" aria-live="polite">Um cantinho quentinho para os seus gatinhos.</p><button class="shop-tab" type="button" id="shop-tab" data-shop-tab="shop">Lojinha</button></div>
+      <div class="petshop-layout">
+        <div class="room-frame">
+          <div class="cozy-room" id="cozy-room" style="background-image:url('assets/room_bg.png')">
+            <div class="room-label">MEU QUARTINHO <span id="room-cat-count">1 gatinho</span></div>
+            <div class="room-furniture" id="room-furniture"></div>
+            <div class="room-cats" id="room-cats"></div>
+            <div class="room-desire" id="room-desire">quer um lanchinho</div>
+          </div>
+        </div>
+        <aside class="petshop-panel">
+          <div class="petshop-tabs" role="tablist"><button class="is-active" type="button" data-pet-panel="cats">Gatinhos</button><button type="button" data-pet-panel="furniture">Móveis</button></div>
+          <div id="petshop-inventory" class="petshop-inventory"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="screen game-screen cards-screen" id="cards-screen" aria-labelledby="cards-title">
+      <header class="game-header">
+        <button class="back-button" type="button" data-back>← <span>Hub</span></button>
+        <div class="game-heading"><span class="game-label">CARTAS E COMBOS</span><h1 id="cards-title">Meow Cards</h1></div>
+        <div class="score-pill">Turnos <strong id="cards-turns">8</strong></div>
+      </header>
+      <div class="customer-card">
+        <img id="customer-cat" src="assets/cat_ginger.png" alt="Gatinho cliente">
+        <div class="customer-copy"><span class="game-label">CLIENTE DO DIA</span><h2 id="customer-name">Mingau quer um pouco de carinho</h2><p id="cards-message" aria-live="polite">Escolha cartas para animar o gatinho.</p></div>
+        <div class="happiness-score"><strong id="happiness-value">0</strong><span>/ 100</span></div>
+      </div>
+      <div class="happiness-track"><span id="happiness-fill"></span></div>
+      <div class="card-game-panel">
+        <div class="hand-heading"><div><span class="game-label">SUA MÃO</span><h2>Monte um combo</h2></div><span id="selected-cards-label">0 cartas escolhidas</span></div>
+        <div class="card-hand" id="card-hand" aria-label="Mão de cartas"></div>
+        <div class="card-actions"><p>Peixe dá carinho, lã diverte, cochilo recupera turno e ronronar dobra a felicidade do combo.</p><button class="play-button" type="button" id="play-cards">Jogar combo</button></div>
+      </div>
+      <div class="card-key"><span><img src="assets/card_fish.png" alt="">Peixe +15</span><span><img src="assets/card_yarn.png" alt="">Brincadeira +10 e carta</span><span><img src="assets/card_nap.png" alt="">Soneca +1 turno</span><span><img src="assets/card_purr.png" alt="">Ronronar dobra</span></div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="end-modal" hidden>
+    <section class="end-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-sparkles" aria-hidden="true"><span></span><span></span><span></span></div>
+      <img id="modal-image" src="assets/bunny_happy.png" alt="">
+      <p class="game-label" id="modal-eyebrow">FIM DE JOGO</p>
+      <h2 id="modal-title">Que momento gostoso!</h2>
+      <p id="modal-message">Sua pontuação foi guardada.</p>
+      <div class="modal-actions"><button class="play-button" type="button" id="play-again">Jogar de novo</button><button class="back-button modal-home-button" type="button" id="modal-home">Hub Central</button></div>
+    </section>
+  </div>
+</body>
+</html>
